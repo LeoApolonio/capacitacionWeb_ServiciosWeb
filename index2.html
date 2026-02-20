@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personajes</title>
+</head>
+
+<body onload="cargarChars()">
+    <select id="charsSelect">
+        <option value="">Seleccione un personaje</option>
+    </select>
+
+    <script>
+        /**
+         * API de DB
+         * @returns {Promise<Array<{id: number, name: string}>>}
+         */
+        async function obtenerChars()
+        {
+            const response = await fetch("https://dragonball-api.com/api/characters/");
+            const data = await response.json();
+            return data.items;
+        }
+
+        async function cargarChars()
+        {
+            const chars = await obtenerChars();
+            const charsSelect = document.getElementById("charsSelect");
+
+            chars.forEach(chars => 
+            {
+                const option = document.createElement("option");
+                option.value = chars.id;      
+                option.textContent = chars.name;
+                charsSelect.appendChild(option);
+            });
+        }
+    </script>
+</body>
+
+</html>
